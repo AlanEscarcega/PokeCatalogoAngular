@@ -1,1 +1,22 @@
-<p>login works!</p>
+<section class="login">
+    <h2>Iniciar sesión</h2>
+    <p class="login__ayuda">Usuario de prueba: <code>admin</code> · Contraseña: <code>1234</code></p>
+
+    <form (submit)="$event.preventDefault(); entrar(usuario.value, password.value)">
+        <label>
+            Usuario
+            <input #usuario type="text" autocomplete="username" (input)="error.set('')" />
+        </label>
+
+        <label>
+            Contraseña
+            <input #password type="password" autocomplete="current-password" (input)="error.set('')" />
+        </label>
+
+        @if (error()) {
+        <p class="login__error">{{ error() }}</p>
+        }
+
+        <button type="submit">Entrar</button>
+    </form>
+</section>

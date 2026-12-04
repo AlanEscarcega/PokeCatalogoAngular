@@ -16,6 +16,51 @@
     opacity: 0.9;
 }
 
+.menu {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.8rem 1rem;
+    background: #1f2333;
+}
+
+.menu a,
+.menu__salir {
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    color: #d9dcea;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.menu a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.menu a.activo {
+    background: #e3350d;
+    color: #ffffff;
+}
+
+.menu__salir {
+    border: 2px solid #e3350d;
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.menu__salir:hover {
+    background: #e3350d;
+    color: #ffffff;
+}
+
 .contenido {
     max-width: 1100px;
     margin: 0 auto;

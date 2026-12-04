@@ -3,6 +3,17 @@
   <p>Datos en vivo desde la PokéAPI</p>
 </header>
 
+<nav class="menu">
+  <a routerLink="/inicio" routerLinkActive="activo">Inicio</a>
+  <a routerLink="/catalogo" routerLinkActive="activo">Catálogo</a>
+  <a routerLink="/admin" routerLinkActive="activo">Admin</a>
+  @if (auth.isLoggedIn()) {
+  <button type="button" class="menu__salir" (click)="cerrarSesion()">Cerrar sesión</button>
+  } @else {
+  <a routerLink="/login" routerLinkActive="activo">Iniciar sesión</a>
+  }
+</nav>
+
 <main class="contenido">
-  <app-lista />
+  <router-outlet />
 </main>
