@@ -1,1 +1,60 @@
-<p>admin works!</p>
+<section class="panel">
+    <header class="panel__cabecera">
+        <h2>Panel de administración</h2>
+        <p>Registra entrenadores y su Pokémon favorito. Si escribes algo y sales sin guardar, se te pedirá confirmación.
+        </p>
+    </header>
+
+    <form #formulario class="panel__form" (input)="marcarCambios()"
+        (submit)="$event.preventDefault(); guardar(formulario)">
+        <label>
+            Nombre del entrenador
+            <input name="entrenador" type="text" placeholder="Ej. Alan" />
+        </label>
+
+        <label>
+            Pokémon favorito
+            <input name="favorito" type="text" placeholder="Ej. Lucario" />
+        </label>
+
+        <label>
+            Región
+            <select name="region" (change)="marcarCambios()">
+                <option>Kanto</option>
+                <option>Johto</option>
+                <option>Hoenn</option>
+                <option>Sinnoh</option>
+                <option>Unova</option>
+                <option>Kalos</option>
+                <option>Alola</option>
+                <option>Galar</option>
+                <option>Paldea</option>
+            </select>
+        </label>
+
+        <label class="completo">
+            Notas
+            <textarea name="notas" rows="3" placeholder="Algo sobre su equipo..."></textarea>
+        </label>
+
+        <button type="submit">Guardar registro</button>
+    </form>
+
+    @if (mensaje()) {
+    <p class="panel__mensaje">{{ mensaje() }}</p>
+    }
+
+    @if (registros().length) {
+    <h3>Registros guardados</h3>
+    <ul class="panel__lista">
+        @for (r of registros(); track $index) {
+        <li>
+            <strong>{{ r.entrenador }}</strong> · {{ r.favorito }} · {{ r.region }}
+            @if (r.notas) {
+            <small>{{ r.notas }}</small>
+            }
+        </li>
+        }
+    </ul>
+    }
+</section>
