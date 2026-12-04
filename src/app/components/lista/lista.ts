@@ -1,5 +1,6 @@
 import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
 import { ApiService } from '../../services/api.service';
 import { PaginaPokemon, Pokemon } from '../../interfaces/pokemon.interface';
@@ -7,12 +8,14 @@ import { Tarjeta } from '../tarjeta/tarjeta';
 
 @Component({
   selector: 'app-lista',
-  imports: [Tarjeta],
+  imports: [Tarjeta, RouterLink],
   templateUrl: './lista.html',
   styleUrl: './lista.css'
 })
 export class Lista implements OnInit {
   private api = inject(ApiService);
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private destroyRef = inject(DestroyRef);
   private porPagina = 20;
 
@@ -38,7 +41,11 @@ export class Lista implements OnInit {
   });
 
   ngOnInit(): void {
-    this.cargarPagina(this.api.getAll(1), 1);
+    // Cada vez que cambia ?pagina= en la URL se recarga la lista
+    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
+      const numero = Math.max(1, Number(params.get('pagina')) || 1);
+      this.cargarPagina(this.api.getAll(numero), numero);
+    });
   }
 
   private cargarPagina(fuente$: Observable<PaginaPokemon>, numero: number): void {
@@ -62,14 +69,16 @@ export class Lista implements OnInit {
     });
   }
 
+  private irAPagina(n: number): void {
+    this.router.navigate([], { queryParams: { pagina: n }, queryParamsHandling: 'merge' });
+  }
+
   irSiguiente(): void {
-    const enlace = this.siguiente();
-    if (enlace) this.cargarPagina(this.api.getPagina(enlace), this.pagina() + 1);
+    if (this.siguiente()) this.irAPagina(this.pagina() + 1);
   }
 
   irAnterior(): void {
-    const enlace = this.anterior();
-    if (enlace) this.cargarPagina(this.api.getPagina(enlace), this.pagina() - 1);
+    if (this.anterior()) this.irAPagina(this.pagina() - 1);
   }
 
   actualizarBusqueda(evento: Event): void {

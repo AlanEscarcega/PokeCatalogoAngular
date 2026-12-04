@@ -57,7 +57,10 @@ export class ApiService {
             imagen: d.sprites.other['official-artwork'].front_default ?? d.sprites.front_default ?? '',
             tipos: d.types.map(t => t.type.name),
             altura: d.height / 10,
-            peso: d.weight / 10
+            peso: d.weight / 10,
+            experiencia: d.base_experience,
+            habilidades: d.abilities.map(a => ({ nombre: a.ability.name, oculta: a.is_hidden })),
+            estadisticas: d.stats.map(s => ({ nombre: s.stat.name, valor: s.base_stat }))
         };
     }
 

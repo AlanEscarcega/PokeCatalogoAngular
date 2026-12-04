@@ -1,0 +1,32 @@
+.error404 {
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.error404__codigo {
+    display: block;
+    font-size: 6rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #e3350d;
+}
+
+.error404 h2 {
+    margin: 0.5rem 0;
+    color: #1f2333;
+}
+
+.error404 p {
+    color: #7b8094;
+}
+
+.error404 a {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 12px;
+    background: #1f2333;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+}

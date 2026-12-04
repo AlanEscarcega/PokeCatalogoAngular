@@ -1,0 +1,62 @@
+.bienvenida {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 6px 16px rgba(20, 24, 40, 0.08);
+}
+
+.bienvenida h2 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: #1f2333;
+}
+
+.bienvenida p {
+    max-width: 560px;
+    margin: 0.8rem auto 1.5rem;
+    color: #7b8094;
+}
+
+.bienvenida__acciones {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.boton {
+    padding: 0.7rem 1.4rem;
+    border-radius: 12px;
+    background: #e3350d;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.boton--secundario {
+    background: #1f2333;
+}
+
+.bienvenida__datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bienvenida__datos li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1rem;
+    border-radius: 12px;
+    background: #f4f5f9;
+}
+
+.bienvenida__datos span {
+    font-family: monospace;
+    color: #e3350d;
+}

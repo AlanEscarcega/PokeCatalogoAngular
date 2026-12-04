@@ -1,0 +1,175 @@
+.detalle {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.detalle__volver {
+    align-self: flex-start;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 12px;
+    background: #1f2333;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.detalle__estado {
+    padding: 2rem;
+    border-radius: 18px;
+    background: #ffffff;
+    text-align: center;
+    color: #7b8094;
+}
+
+.detalle__estado--error {
+    border: 2px solid #f3b4a6;
+    background: #fff4f1;
+    color: #b3261e;
+    font-weight: 600;
+}
+
+.ficha {
+    display: grid;
+    grid-template-columns: minmax(220px, 320px) 1fr;
+    gap: 2rem;
+    padding: 1.5rem;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 6px 16px rgba(20, 24, 40, 0.08);
+}
+
+@media (max-width: 700px) {
+    .ficha {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ficha__imagen {
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: radial-gradient(circle, #ffe3da 0%, #f4f5f9 70%);
+}
+
+.ficha__imagen img {
+    width: 100%;
+    max-width: 280px;
+}
+
+.ficha__numero {
+    font-family: monospace;
+    color: #7b8094;
+}
+
+.ficha h2 {
+    margin: 0.2rem 0 0.6rem;
+    font-size: 2rem;
+    color: #1f2333;
+}
+
+.ficha h3 {
+    margin: 1.2rem 0 0.5rem;
+    font-size: 1rem;
+    color: #1f2333;
+}
+
+.ficha__tipos,
+.ficha__habilidades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ficha__tipos li {
+    padding: 0.25rem 0.8rem;
+    border-radius: 999px;
+    background: #e3350d;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.ficha__habilidades li {
+    padding: 0.3rem 0.8rem;
+    border-radius: 8px;
+    background: #f4f5f9;
+    font-size: 0.9rem;
+}
+
+.ficha__habilidades small {
+    color: #7b8094;
+}
+
+.ficha__datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 1rem 0 0;
+}
+
+.ficha__datos dt {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #7b8094;
+}
+
+.ficha__datos dd {
+    margin: 0;
+    font-weight: 600;
+    color: #1f2333;
+}
+
+.ficha__stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ficha__stats li {
+    display: grid;
+    grid-template-columns: 110px 1fr 40px;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+}
+
+.barra {
+    height: 10px;
+    border-radius: 999px;
+    background: #e8e9f0;
+    overflow: hidden;
+}
+
+.barra__relleno {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #f26a3d, #e3350d);
+}
+
+.detalle__vecinos {
+    display: flex;
+    justify-content: space-between;
+}
+
+.detalle__vecinos a {
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1f2333;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(20, 24, 40, 0.08);
+}
+
+.detalle__vecinos a:last-child {
+    margin-left: auto;
+}
