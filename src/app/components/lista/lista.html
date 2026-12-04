@@ -1,0 +1,45 @@
+<section class="catalogo">
+    <div class="buscador">
+        <input type="text" placeholder="Filtra por nombre o número (ej. pikachu, 25)" [value]="busqueda()"
+            (input)="actualizarBusqueda($event)" (keyup.enter)="buscarEnApi()" />
+        <button type="button" (click)="buscarEnApi()" [disabled]="!busqueda().trim() || cargando()">
+            Buscar en toda la Pokédex
+        </button>
+    </div>
+
+    @if (cargando()) {
+    <div class="estado estado--carga">
+        <div class="pokebola"></div>
+        <p>Cargando Pokémon...</p>
+    </div>
+    } @else if (error()) {
+    <div class="estado estado--error">
+        <p class="error">{{ error() }}</p>
+        <button type="button" (click)="volverAlCatalogo()">Reintentar</button>
+    </div>
+    } @else {
+    <div class="rejilla">
+        @for (p of filtrados(); track p.id) {
+        <app-tarjeta [pokemon]="p" />
+        } @empty {
+        <p class="sin-resultados">No hay resultados.</p>
+        }
+    </div>
+    }
+
+    @if (modoBusqueda()) {
+    <div class="paginacion">
+        <button type="button" (click)="volverAlCatalogo()">Volver al catálogo</button>
+    </div>
+    } @else if (!error()) {
+    <nav class="paginacion">
+        <button type="button" (click)="irAnterior()" [disabled]="!anterior() || cargando()">
+            ← Anterior
+        </button>
+        <span>Página {{ pagina() }} de {{ totalPaginas() }}</span>
+        <button type="button" (click)="irSiguiente()" [disabled]="!siguiente() || cargando()">
+            Siguiente →
+        </button>
+    </nav>
+    }
+</section>
