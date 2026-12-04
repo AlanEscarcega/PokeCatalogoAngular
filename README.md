@@ -1,59 +1,65 @@
-# CatalogoApi
+# PokéCatálogo Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.11.
+Aplicación en Angular que consume la PokéAPI con `HttpClient`, modela los datos con interfaces y maneja los estados de carga, error y lista vacía.
 
-## Development server
+## API utilizada
 
-To start a local development server, run:
+**PokéAPI** — https://pokeapi.co
 
-```bash
-ng serve
+API pública y gratuita con información de Pokémon. No requiere llave ni autenticación.
+
+## Endpoints
+
+| Método | Endpoint | Uso |
+|--------|----------|-----|
+| GET | `https://pokeapi.co/api/v2/pokemon?limit=20&offset={n}` | Obtiene la lista paginada de Pokémon (`count`, `next`, `previous`, `results`). |
+| GET | `https://pokeapi.co/api/v2/pokemon/{id o nombre}` | Obtiene el detalle de un Pokémon para mostrar su tarjeta. |
+
+## Campos que se muestran
+
+| Campo en la API | Se muestra como |
+|-----------------|-----------------|
+| `id` | Número de Pokédex |
+| `name` | Nombre |
+| `sprites.other["official-artwork"].front_default` | Imagen |
+| `types[].type.name` | Tipo(s) |
+| `height` | Altura (convertida de decímetros a metros) |
+| `weight` | Peso (convertido de hectogramos a kilogramos) |
+
+## Estructura del proyecto
+
+```
+src/app/
+ ├─ interfaces/pokemon.interface.ts
+ ├─ services/api.service.ts
+ ├─ components/lista/
+ └─ components/tarjeta/
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Cómo ejecutar el proyecto
 
-## Code scaffolding
+1. Clonar el repositorio:
+   ```bash
+   git clone https://github.com/AlanEscarcega/PokeCatalogoAngular.git
+   cd PokeCatalogoAngular
+   ```
+2. Instalar dependencias:
+   ```bash
+   npm install
+   ```
+3. Levantar el servidor de desarrollo:
+   ```bash
+   ng serve
+   ```
+4. Abrir `http://localhost:4200` en el navegador.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Capturas
 
-```bash
-ng generate component component-name
-```
+### Lista de Pokémon
+![Lista](capturas/lista.png)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Estado de carga
+![Cargando](capturas/cargando.png)
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Estado de error
+![Error](capturas/error.png)
