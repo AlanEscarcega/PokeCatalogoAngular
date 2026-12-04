@@ -53,6 +53,11 @@ src/app/
    ```
 4. Abrir `http://localhost:4200` en el navegador.
 
+## Extras implementados
+
+- **Paginación:** botones "Anterior" y "Siguiente" usando los campos `next` y `previous` de la respuesta de la API.
+- **Buscador:** filtro por nombre o número con `computed()` sobre la página actual, y búsqueda en toda la Pokédex con el endpoint `/pokemon/{nombre o id}` al presionar Enter o el botón.
+
 ## Capturas
 
 ### Lista de Pokémon
