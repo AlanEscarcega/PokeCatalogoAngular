@@ -1,1 +1,74 @@
-<p>detalle works!</p>
+<section class="detalle">
+    <button type="button" class="detalle__volver" (click)="volver()">← Volver al catálogo</button>
+
+    @if (cargando()) {
+    <p class="detalle__estado">Cargando información...</p>
+    } @else if (error()) {
+    <div class="detalle__estado detalle__estado--error">
+        <p>{{ error() }}</p>
+        <p>Revisa el número en la URL o regresa al catálogo.</p>
+    </div>
+    } @else if (pokemon(); as p) {
+    <article class="ficha">
+        <div class="ficha__imagen">
+            <img [src]="p.imagen" [alt]="p.nombre" />
+        </div>
+
+        <div class="ficha__info">
+            <span class="ficha__numero">#{{ p.id }}</span>
+            <h2>{{ p.nombre | titlecase }}</h2>
+
+            <ul class="ficha__tipos">
+                @for (tipo of p.tipos; track tipo) {
+                <li>{{ tipo | titlecase }}</li>
+                }
+            </ul>
+
+            <dl class="ficha__datos">
+                <div>
+                    <dt>Altura</dt>
+                    <dd>{{ p.altura | number: '1.1-1' }} m</dd>
+                </div>
+                <div>
+                    <dt>Peso</dt>
+                    <dd>{{ p.peso | number: '1.1-1' }} kg</dd>
+                </div>
+                <div>
+                    <dt>Experiencia base</dt>
+                    <dd>{{ p.experiencia ?? 'N/D' }}</dd>
+                </div>
+            </dl>
+
+            <h3>Habilidades</h3>
+            <ul class="ficha__habilidades">
+                @for (h of p.habilidades; track h.nombre) {
+                <li>
+                    {{ h.nombre | titlecase }}
+                    @if (h.oculta) { <small>(oculta)</small> }
+                </li>
+                }
+            </ul>
+
+            <h3>Estadísticas base</h3>
+            <ul class="ficha__stats">
+                @for (s of p.estadisticas; track s.nombre) {
+                <li>
+                    <span>{{ nombreStat(s.nombre) }}</span>
+                    <div class="barra">
+                        <div class="barra__relleno" [style.width.%]="porcentaje(s.valor)"></div>
+                    </div>
+                    <strong>{{ s.valor }}</strong>
+                </li>
+                }
+            </ul>
+        </div>
+    </article>
+
+    <nav class="detalle__vecinos">
+        @if (p.id > 1) {
+        <a [routerLink]="['/catalogo', p.id - 1]">← #{{ p.id - 1 }}</a>
+        }
+        <a [routerLink]="['/catalogo', p.id + 1]">#{{ p.id + 1 }} →</a>
+    </nav>
+    }
+</section>

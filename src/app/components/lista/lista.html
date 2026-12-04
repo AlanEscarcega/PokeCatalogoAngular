@@ -20,7 +20,9 @@
     } @else {
     <div class="rejilla">
         @for (p of filtrados(); track p.id) {
-        <app-tarjeta [pokemon]="p" />
+        <a class="enlace-tarjeta" [routerLink]="['/catalogo', p.id]">
+            <app-tarjeta [pokemon]="p" />
+        </a>
         } @empty {
         <p class="sin-resultados">No hay resultados.</p>
         }
