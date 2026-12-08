@@ -1,60 +1,76 @@
-<section class="panel">
-    <header class="panel__cabecera">
-        <h2>Panel de administración</h2>
-        <p>Registra entrenadores y su Pokémon favorito. Si escribes algo y sales sin guardar, se te pedirá confirmación.
-        </p>
-    </header>
+<section class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body p-4">
+                <h2 class="h4">Panel de administración</h2>
+                <p class="text-secondary">
+                    Registra entrenadores y su Pokémon favorito. Si escribes algo y sales sin guardar, se te pedirá
+                    confirmación.
+                </p>
 
-    <form #formulario class="panel__form" (input)="marcarCambios()"
-        (submit)="$event.preventDefault(); guardar(formulario)">
-        <label>
-            Nombre del entrenador
-            <input name="entrenador" type="text" placeholder="Ej. Alan" />
-        </label>
+                <form #formulario class="row g-3" (input)="marcarCambios()"
+                    (submit)="$event.preventDefault(); guardar(formulario)">
+                    <div class="col-12 col-md-6">
+                        <label for="entrenador" class="form-label">Nombre del entrenador</label>
+                        <input id="entrenador" name="entrenador" type="text" class="form-control"
+                            placeholder="Ej. Alan" />
+                    </div>
 
-        <label>
-            Pokémon favorito
-            <input name="favorito" type="text" placeholder="Ej. Lucario" />
-        </label>
+                    <div class="col-12 col-md-6">
+                        <label for="favorito" class="form-label">Pokémon favorito</label>
+                        <input id="favorito" name="favorito" type="text" class="form-control"
+                            placeholder="Ej. Lucario" />
+                    </div>
 
-        <label>
-            Región
-            <select name="region" (change)="marcarCambios()">
-                <option>Kanto</option>
-                <option>Johto</option>
-                <option>Hoenn</option>
-                <option>Sinnoh</option>
-                <option>Unova</option>
-                <option>Kalos</option>
-                <option>Alola</option>
-                <option>Galar</option>
-                <option>Paldea</option>
-            </select>
-        </label>
+                    <div class="col-12 col-md-6">
+                        <label for="region" class="form-label">Región</label>
+                        <select id="region" name="region" class="form-select" (change)="marcarCambios()">
+                            <option>Kanto</option>
+                            <option>Johto</option>
+                            <option>Hoenn</option>
+                            <option>Sinnoh</option>
+                            <option>Unova</option>
+                            <option>Kalos</option>
+                            <option>Alola</option>
+                            <option>Galar</option>
+                            <option>Paldea</option>
+                        </select>
+                    </div>
 
-        <label class="completo">
-            Notas
-            <textarea name="notas" rows="3" placeholder="Algo sobre su equipo..."></textarea>
-        </label>
+                    <div class="col-12">
+                        <label for="notas" class="form-label">Notas</label>
+                        <textarea id="notas" name="notas" rows="3" class="form-control"
+                            placeholder="Algo sobre su equipo..."></textarea>
+                    </div>
 
-        <button type="submit">Guardar registro</button>
-    </form>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary">Guardar registro</button>
+                    </div>
+                </form>
 
-    @if (mensaje()) {
-    <p class="panel__mensaje">{{ mensaje() }}</p>
-    }
+                @if (aviso(); as a) {
+                <div class="alert mt-3 mb-0" [class.alert-success]="a.tipo === 'success'"
+                    [class.alert-danger]="a.tipo === 'danger'" role="alert" animate.enter="entrar">
+                    {{ a.texto }}
+                </div>
+                }
+            </div>
+        </div>
 
-    @if (registros().length) {
-    <h3>Registros guardados</h3>
-    <ul class="panel__lista">
-        @for (r of registros(); track $index) {
-        <li>
-            <strong>{{ r.entrenador }}</strong> · {{ r.favorito }} · {{ r.region }}
-            @if (r.notas) {
-            <small>{{ r.notas }}</small>
+        @if (registros().length) {
+        <h3 class="h5">Registros guardados</h3>
+        <ul class="list-group shadow-sm">
+            @for (r of registros(); track r.id) {
+            <li class="list-group-item d-flex justify-content-between align-items-start" animate.enter="entrar"
+                animate.leave="salir">
+                <div>
+                    <strong>{{ r.entrenador }}</strong> · {{ r.favorito }} · {{ r.region }}
+                    @if (r.notas) {
+                    <div class="small text-secondary">{{ r.notas }}</div>
+                    }
+                </div>
+                <button type="button" class="btn btn-outline-danger btn-sm" (click)="quitar(r.id)">Quitar</button>
+            </li>
             }
-        </li>
+        </ul>
         }
-    </ul>
-    }
-</section>

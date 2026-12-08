@@ -1,22 +1,32 @@
-<section class="login">
-    <h2>Iniciar sesión</h2>
-    <p class="login__ayuda">Usuario de prueba: <code>admin</code> · Contraseña: <code>1234</code></p>
+<section class="row justify-content-center">
+    <div class="col-12 col-sm-10 col-md-6 col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h4 text-center mb-1">Iniciar sesión</h2>
+                <p class="text-center text-secondary small mb-4">
+                    Usuario de prueba: <code>admin</code> · Contraseña: <code>1234</code>
+                </p>
 
-    <form (submit)="$event.preventDefault(); entrar(usuario.value, password.value)">
-        <label>
-            Usuario
-            <input #usuario type="text" autocomplete="username" (input)="error.set('')" />
-        </label>
+                <form (submit)="$event.preventDefault(); entrar(usuario.value, password.value)">
+                    <div class="mb-3">
+                        <label for="usuario" class="form-label">Usuario</label>
+                        <input #usuario id="usuario" type="text" class="form-control" autocomplete="username"
+                            (input)="error.set('')" />
+                    </div>
 
-        <label>
-            Contraseña
-            <input #password type="password" autocomplete="current-password" (input)="error.set('')" />
-        </label>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Contraseña</label>
+                        <input #password id="password" type="password" class="form-control"
+                            autocomplete="current-password" (input)="error.set('')" />
+                    </div>
 
-        @if (error()) {
-        <p class="login__error">{{ error() }}</p>
-        }
+                    @if (error()) {
+                    <div class="alert alert-danger" role="alert" animate.enter="entrar">{{ error() }}</div>
+                    }
 
-        <button type="submit">Entrar</button>
-    </form>
+                    <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                </form>
+            </div>
+        </div>
+    </div>
 </section>
