@@ -1,5 +1,7 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { DecimalPipe, TitleCasePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { Pokemon } from '../../interfaces/pokemon.interface';
 
 const COLORES_TIPO: Record<string, string> = {
@@ -12,15 +14,25 @@ const COLORES_TIPO: Record<string, string> = {
 
 @Component({
   selector: 'app-tarjeta',
-  imports: [DecimalPipe, TitleCasePipe],
+  imports: [DecimalPipe, TitleCasePipe, RouterLink, NgbTooltip],
   templateUrl: './tarjeta.html',
   styleUrl: './tarjeta.css'
 })
 export class Tarjeta {
   pokemon = input.required<Pokemon>();
+  quitar = output<number>();
 
   numero = computed(() => '#' + String(this.pokemon().id).padStart(4, '0'));
   colorPrincipal = computed(() => this.colorDe(this.pokemon().tipos[0]));
+
+  // Estado según la experiencia base
+  estado = computed(() => {
+    const exp = this.pokemon().experiencia;
+    if (exp === null) return { texto: 'Sin datos', clase: 'text-bg-secondary' };
+    if (exp >= 200) return { texto: 'Élite', clase: 'text-bg-danger' };
+    if (exp >= 100) return { texto: 'Veterano', clase: 'text-bg-warning' };
+    return { texto: 'Novato', clase: 'text-bg-success' };
+  });
 
   colorDe(tipo: string): string {
     return COLORES_TIPO[tipo] ?? '#8a8a8a';

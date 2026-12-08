@@ -1,9 +1,67 @@
-* {
-    box-sizing: border-box;
+body {
+    background: #f4f5f9;
 }
 
-body {
-    margin: 0;
-    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-    background: #f4f5f9;
+/* Keyframes propios */
+@keyframes desvanecer {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes encoger {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+}
+
+/* Paso 11 (Opción A): View Transitions entre páginas */
+::view-transition-old(root) {
+    animation: 200ms ease-out both desvanecer;
+}
+
+::view-transition-new(root) {
+    animation: 300ms ease-in both aparecer;
+}
+
+/* Paso 12: clases para animate.enter / animate.leave (CSS nativo) */
+.entrar {
+    animation: aparecer 300ms ease-out;
+}
+
+.salir {
+    animation: encoger 250ms ease-in forwards;
+}
+
+/* Paso 13: accesibilidad, respeta "reducir movimiento" */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none !important;
+        transition: none !important;
+    }
 }
