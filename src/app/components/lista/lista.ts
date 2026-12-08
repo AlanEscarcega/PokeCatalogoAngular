@@ -1,37 +1,35 @@
 import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
+import { NgbPagination } from '@ng-bootstrap/ng-bootstrap';
 import { ApiService } from '../../services/api.service';
 import { PaginaPokemon, Pokemon } from '../../interfaces/pokemon.interface';
 import { Tarjeta } from '../tarjeta/tarjeta';
+import { listaAnimacion, salidaTarjeta } from '../../animations/lista.animation';
 
 @Component({
   selector: 'app-lista',
-  imports: [Tarjeta, RouterLink],
+  imports: [Tarjeta, NgbPagination],
   templateUrl: './lista.html',
-  styleUrl: './lista.css'
+  animations: [listaAnimacion, salidaTarjeta]
 })
 export class Lista implements OnInit {
   private api = inject(ApiService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private destroyRef = inject(DestroyRef);
-  private porPagina = 20;
 
-  // Estados principales
+  readonly porPagina = 20;
+
   pokemones = signal<Pokemon[]>([]);
   cargando = signal(true);
   error = signal<string | null>(null);
 
-  // Paginación
   pagina = signal(1);
   total = signal(0);
-  siguiente = signal<string | null>(null);
-  anterior = signal<string | null>(null);
   totalPaginas = computed(() => Math.ceil(this.total() / this.porPagina));
 
-  // Buscador
   busqueda = signal('');
   modoBusqueda = signal(false);
   filtrados = computed(() => {
@@ -41,7 +39,6 @@ export class Lista implements OnInit {
   });
 
   ngOnInit(): void {
-    // Cada vez que cambia ?pagina= en la URL se recarga la lista
     this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
       const numero = Math.max(1, Number(params.get('pagina')) || 1);
       this.cargarPagina(this.api.getAll(numero), numero);
@@ -57,8 +54,6 @@ export class Lista implements OnInit {
       next: datos => {
         this.pokemones.set(datos.pokemones);
         this.total.set(datos.total);
-        this.siguiente.set(datos.siguiente);
-        this.anterior.set(datos.anterior);
         this.pagina.set(numero);
         this.cargando.set(false);
       },
@@ -69,16 +64,12 @@ export class Lista implements OnInit {
     });
   }
 
-  private irAPagina(n: number): void {
+  irAPagina(n: number): void {
     this.router.navigate([], { queryParams: { pagina: n }, queryParamsHandling: 'merge' });
   }
 
-  irSiguiente(): void {
-    if (this.siguiente()) this.irAPagina(this.pagina() + 1);
-  }
-
-  irAnterior(): void {
-    if (this.anterior()) this.irAPagina(this.pagina() - 1);
+  quitar(id: number): void {
+    this.pokemones.update(lista => lista.filter(p => p.id !== id));
   }
 
   actualizarBusqueda(evento: Event): void {

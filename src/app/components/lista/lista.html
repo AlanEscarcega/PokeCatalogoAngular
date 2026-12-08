@@ -1,47 +1,44 @@
-<section class="catalogo">
-    <div class="buscador">
-        <input type="text" placeholder="Filtra por nombre o número (ej. pikachu, 25)" [value]="busqueda()"
-            (input)="actualizarBusqueda($event)" (keyup.enter)="buscarEnApi()" />
-        <button type="button" (click)="buscarEnApi()" [disabled]="!busqueda().trim() || cargando()">
+<section>
+    <div class="input-group mb-4">
+        <input type="text" class="form-control" placeholder="Filtra por nombre o número (ej. pikachu, 25)"
+            [value]="busqueda()" (input)="actualizarBusqueda($event)" (keyup.enter)="buscarEnApi()" />
+        <button type="button" class="btn btn-primary" (click)="buscarEnApi()"
+            [disabled]="!busqueda().trim() || cargando()">
             Buscar en toda la Pokédex
         </button>
     </div>
 
     @if (cargando()) {
-    <div class="estado estado--carga">
-        <div class="pokebola"></div>
-        <p>Cargando Pokémon...</p>
+    <div class="text-center py-5">
+        <div class="spinner-border text-danger" role="status"></div>
+        <p class="mt-3 text-secondary">Cargando Pokémon...</p>
     </div>
     } @else if (error()) {
-    <div class="estado estado--error">
-        <p class="error">{{ error() }}</p>
-        <button type="button" (click)="volverAlCatalogo()">Reintentar</button>
+    <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+        <span>{{ error() }}</span>
+        <button type="button" class="btn btn-outline-danger btn-sm" (click)="volverAlCatalogo()">Reintentar</button>
     </div>
     } @else {
-    <div class="rejilla">
+    <div class="row g-3" [@listaAnimacion]="filtrados().length">
         @for (p of filtrados(); track p.id) {
-        <a class="enlace-tarjeta" [routerLink]="['/catalogo', p.id]">
-            <app-tarjeta [pokemon]="p" />
-        </a>
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3" @salidaTarjeta>
+            <app-tarjeta [pokemon]="p" (quitar)="quitar($event)" />
+        </div>
         } @empty {
-        <p class="sin-resultados">No hay resultados.</p>
+        <p class="text-center text-secondary">No hay resultados.</p>
         }
     </div>
     }
 
     @if (modoBusqueda()) {
-    <div class="paginacion">
-        <button type="button" (click)="volverAlCatalogo()">Volver al catálogo</button>
+    <div class="d-flex justify-content-center mt-4">
+        <button type="button" class="btn btn-secondary" (click)="volverAlCatalogo()">Volver al catálogo</button>
     </div>
-    } @else if (!error()) {
-    <nav class="paginacion">
-        <button type="button" (click)="irAnterior()" [disabled]="!anterior() || cargando()">
-            ← Anterior
-        </button>
-        <span>Página {{ pagina() }} de {{ totalPaginas() }}</span>
-        <button type="button" (click)="irSiguiente()" [disabled]="!siguiente() || cargando()">
-            Siguiente →
-        </button>
-    </nav>
+    } @else if (!error() && total() > 0) {
+    <div class="d-flex flex-column align-items-center gap-2 mt-4">
+        <ngb-pagination [collectionSize]="total()" [pageSize]="porPagina" [page]="pagina()" [maxSize]="5"
+            [rotate]="true" [boundaryLinks]="true" [disabled]="cargando()" (pageChange)="irAPagina($event)" />
+        <small class="text-secondary">Página {{ pagina() }} de {{ totalPaginas() }}</small>
+    </div>
     }
 </section>
