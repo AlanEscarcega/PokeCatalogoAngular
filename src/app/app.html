@@ -1,19 +1,75 @@
-<header class="encabezado">
-  <h1>{{ titulo }}</h1>
-  <p>Datos en vivo desde la PokéAPI</p>
-</header>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" routerLink="/inicio">PokéCatálogo</a>
 
-<nav class="menu">
-  <a routerLink="/inicio" routerLinkActive="activo">Inicio</a>
-  <a routerLink="/catalogo" routerLinkActive="activo">Catálogo</a>
-  <a routerLink="/admin" routerLinkActive="activo">Admin</a>
-  @if (auth.isLoggedIn()) {
-  <button type="button" class="menu__salir" (click)="cerrarSesion()">Cerrar sesión</button>
-  } @else {
-  <a routerLink="/login" routerLinkActive="activo">Iniciar sesión</a>
-  }
+    <button class="navbar-toggler" type="button" aria-label="Abrir menú" (click)="menuCerrado = !menuCerrado">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" [ngbCollapse]="menuCerrado">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/inicio" routerLinkActive="active" (click)="cerrarMenu()">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/catalogo" routerLinkActive="active" (click)="cerrarMenu()">Catálogo</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/admin" routerLinkActive="active" (click)="cerrarMenu()">Admin</a>
+        </li>
+      </ul>
+
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <button type="button" class="btn btn-outline-light btn-sm" (click)="lateralAbierto.set(true)">
+          Accesos rápidos
+        </button>
+
+        @if (auth.isLoggedIn()) {
+        <div ngbDropdown placement="bottom-end" class="d-inline-block">
+          <button type="button" class="btn btn-danger btn-sm" id="menuUsuario" ngbDropdownToggle>
+            Usuario: admin
+          </button>
+          <div ngbDropdownMenu aria-labelledby="menuUsuario">
+            <a ngbDropdownItem routerLink="/admin" (click)="cerrarMenu()">Panel admin</a>
+            <button ngbDropdownItem type="button" (click)="confirmarCierre()">Cerrar sesión</button>
+          </div>
+        </div>
+        } @else {
+        <a class="btn btn-primary btn-sm" routerLink="/login" (click)="cerrarMenu()">Iniciar sesión</a>
+        }
+      </div>
+    </div>
+  </div>
 </nav>
 
-<main class="contenido">
+<!-- Menú lateral propio (offcanvas con estados de animación) -->
+<div class="lateral__fondo" [class.visible]="lateralAbierto()" (click)="cerrarLateral()"></div>
+
+<aside class="lateral" [@menuLateral]="lateralAbierto() ? 'abierto' : 'cerrado'" [attr.aria-hidden]="!lateralAbierto()">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h5 class="m-0">Accesos rápidos</h5>
+    <button type="button" class="btn-close btn-close-white" aria-label="Cerrar" (click)="cerrarLateral()"></button>
+  </div>
+
+  <div class="list-group list-group-flush">
+    <a class="list-group-item list-group-item-action bg-transparent text-white" routerLink="/inicio"
+      (click)="cerrarLateral()">Inicio</a>
+    <a class="list-group-item list-group-item-action bg-transparent text-white" routerLink="/catalogo"
+      (click)="cerrarLateral()">Catálogo</a>
+    <a class="list-group-item list-group-item-action bg-transparent text-white" routerLink="/admin"
+      (click)="cerrarLateral()">Admin</a>
+    @if (auth.isLoggedIn()) {
+    <button type="button" class="list-group-item list-group-item-action bg-transparent text-danger"
+      (click)="confirmarCierre()">
+      Cerrar sesión
+    </button>
+    } @else {
+    <a class="list-group-item list-group-item-action bg-transparent text-white" routerLink="/login"
+      (click)="cerrarLateral()">Iniciar sesión</a>
+    }
+  </div>
+</aside>
+
+<main class="container py-4">
   <router-outlet />
 </main>
